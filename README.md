@@ -1,70 +1,41 @@
-# Getting Started with Create React App
+# ☁️ Serverless Notes App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este proyecto es una aplicación web Full Stack desplegada en AWS utilizando una arquitectura 100% Serverless. Permite a los usuarios registrarse, iniciar sesión y guardar notas personales de forma segura en la nube.
 
-## Available Scripts
+![Diagrama de Arquitectura](./assets/arquitectura.png)
 
-In the project directory, you can run:
+## 🚀 Tecnologías Usadas
 
-### `npm start`
+- **Frontend:** React.js (Hooks, State Management).
+- **Auth:** Amazon Cognito (User Pools, Identity Management).
+- **API:** Amazon API Gateway (REST).
+- **Compute:** AWS Lambda (Python 3.9 / Boto3).
+- **Database:** Amazon DynamoDB (NoSQL).
+- **Hosting:** AWS Amplify & S3.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ⚙️ Arquitectura
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+El sistema utiliza un modelo basado en eventos:
 
-### `npm test`
+1.  El usuario accede al frontend alojado en **Amplify**.
+2.  Se autentica mediante **Cognito**, recibiendo un token JWT.
+3.  Las peticiones se envían a **API Gateway**.
+4.  **Lambda** procesa la lógica de negocio (CRUD).
+5.  Los datos persisten en **DynamoDB**.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📂 Estructura del Proyecto
 
-### `npm run build`
+- `/src`: Código fuente del Frontend en React.
+- `/backend`: Lógica de las funciones Lambda (Python).
+- `/assets`: Diagramas y evidencias.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🔧 Instalación Local
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1.  Clonar el repositorio.
+2.  Instalar dependencias: `npm install`.
+3.  Configurar las variables de entorno en `src/App.js`.
+4.  Ejecutar: `npm start`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+_Proyecto realizado como parte del laboratorio de Ingeniería de Software - Diciembre 2025._
